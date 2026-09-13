@@ -6,7 +6,17 @@
 distribution found". The packaging and release workflow are in place and have been
 rehearsed against TestPyPI, but no real release has been cut. Until then, build from
 source following
-[BUILD.md](https://github.com/hjuergens/quickfix-python/blob/master/BUILD.md).
+[BUILD.md](https://github.com/hjuergens/quickfix-python/blob/master/BUILD.md), or grab
+a prebuilt wheel from a disposable test build — see the next question.
+
+## Can I get a prebuilt wheel before there's a real release?
+
+Yes, without touching PyPI. `wheels.yml`'s `github_release` job can be triggered
+manually (`workflow_dispatch`) and publishes the wheels + sdist from that run as
+assets on a **prerelease** tagged `test-wheels-<run id>` on the repo's
+[Releases page](https://github.com/hjuergens/quickfix-python/releases). It's disposable
+by design — a new throwaway tag every run, never a real `vX.Y.Z` — so don't depend on
+any specific one sticking around.
 
 ## Can I install `quickfix` and `quickfix-tls` together?
 
